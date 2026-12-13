@@ -104,7 +104,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 .byline div { font-family: var(--f-sans); font-size: .74rem; color: var(--muted); line-height: 1.35; }
 .byline b { display: block; font-family: var(--f-serif); font-size: 1.3rem; color: var(--ink); line-height: 1.1; margin-bottom: 2px; }
 .cover-photo { margin-top: 24px; }
-.cover-photo img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; object-position: 54% 22%; }
+.cover-photo img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; object-position: 50% 40%; }
 .cap { font-family: var(--f-sans); font-size: .76rem; color: var(--muted); line-height: 1.45; margin-top: 10px; }
 .cap b { color: var(--ink); font-weight: 700; }
 .btn {
@@ -126,7 +126,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outli
 @media (prefers-reduced-motion: reduce) { .readon span { animation: none; } }
 
 /* ---------- chapters ---------- */
-.chapter { padding-block: 64px 8px; }
+.chapter { padding-block: 64px 8px; scroll-margin-top: 40px; }
 .chap-head { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 3px solid var(--rule); }
 .chap-head .label { color: var(--accent); display: flex; gap: 10px; align-items: center; }
 .chap-head .label span { color: var(--muted); }
@@ -147,6 +147,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
 .fig.bleed { margin-left: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); }
 .fig.bleed .cap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 .fig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.fig img.r43 { aspect-ratio: 4 / 3; } .fig img.r45 { aspect-ratio: 4 / 5; } .fig img.r169 { aspect-ratio: 16 / 9; }
 .fig .cap .tag { display: inline-block; font-weight: 700; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px; margin-right: 8px; color: #fff; border-radius: 3px; }
 .tag.bad { background: var(--accent); }
 .tag.good { background: var(--good); }
@@ -255,17 +256,23 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
 .double span { background: var(--paper); border: 1px solid var(--good); border-radius: 4px; padding: 5px 9px; font-size: .8rem; font-weight: 700; }
 .double em { font-style: normal; font-weight: 800; color: var(--good); }
 
-.modules { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: m; }
-.modules li { counter-increment: m; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-top: 1px solid var(--hair); }
-.modules li:last-child { border-bottom: 1px solid var(--hair); }
-.modules li::before { content: counter(m, decimal-leading-zero); font-family: var(--f-sans); font-weight: 800; color: var(--accent); font-size: .95rem; padding-top: 3px; }
-.modules b { display: block; font-size: 1.04rem; }
-.modules span { color: var(--muted); font-size: .96rem; line-height: 1.5; display: block; margin-top: 2px; }
-.diff { margin-top: 26px; display: grid; gap: 16px; }
-.diff > div { padding-left: 16px; border-left: 3px solid var(--good); }
-.diff b { display: block; font-size: 1.04rem; }
-.diff p { color: var(--muted); font-size: .96rem; line-height: 1.5; }
-
+.prog summary { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; }
+.prog summary i { font-style: normal; font-family: var(--f-sans); font-weight: 800; font-size: .9rem; color: var(--accent); }
+.prog summary b { font-size: 1.06rem; line-height: 1.35; }
+.prog .ans { padding-left: 42px; }
+.prog .ans p + p { margin-top: 12px; }
+.plans { margin-top: 28px; }
+.plan { padding: 24px 0; border-top: 1px solid var(--hair); }
+.plan:first-child { border-top: 3px solid var(--rule); }
+.plan:last-child { border-bottom: 1px solid var(--hair); }
+.plan h3 { font-size: 1.3rem; }
+.plan .sum { font-family: var(--f-sans); font-weight: 800; font-size: 1.7rem; letter-spacing: -.02em; color: var(--accent); margin: 4px 0 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plan p, .plan li { font-size: 1rem; line-height: 1.55; }
+.plan .fit { color: var(--muted); margin-top: 10px; }
+.plan .fit strong { color: var(--ink); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan li { position: relative; padding-left: 26px; }
+.plan li::before { content: ""; position: absolute; left: 3px; top: .42em; width: 11px; height: 6px; border-left: 2px solid var(--good); border-bottom: 2px solid var(--good); transform: rotate(-45deg); }
 .faq { margin-top: 22px; border-top: 1px solid var(--hair); }
 .faq details { border-bottom: 1px solid var(--hair); }
 .faq summary {
@@ -284,7 +291,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
 /* final */
 .final { margin-top: 72px; background: var(--night); color: var(--night-fg); padding-bottom: 56px; }
 .final .fig { margin: 0; }
-.final .fig img { aspect-ratio: 16 / 11; object-position: 60% 35%; }
+.final .fig img { aspect-ratio: 1 / 1; object-position: 50% 15%; }
 .final .inner { padding-top: 30px; display: flex; flex-direction: column; gap: 18px; }
 .final .label { color: #F0794A; }
 .final h2 { font-size: 1.9rem; line-height: 1.15; }
@@ -317,7 +324,9 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
   .chap-head h2 { font-size: 2.4rem; }
   .pull { font-size: 1.7rem; }
 }
+@media (min-width: 720px) { .fig.bleed:has(.r45) { max-width: 520px; margin-inline: auto; } .fig.bleed:has(.r45) .cap { padding-inline: 0; } }
 @media (min-width: 1100px) {
+  .fig.bleed:has(.r45) { margin-inline: auto; }
   .fig.bleed { margin-left: -120px; margin-right: -120px; }
   .fig.bleed .cap { padding-left: 120px; padding-right: 120px; }
   .pull { margin-left: -60px; }
@@ -342,18 +351,19 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
   <div class="wide cover-grid">
     <div>
       <div class="label kicker">Курс · Ипотечный брокер в РК</div>
-      <h1>Почему я и другие ипотечные брокеры зарабатывают <em>до 5 млн ₸</em> в месяц без опыта</h1>
-      <p class="dek">Новички выходят на <b>1 млн ₸</b>, опытные брокеры на <b>4 млн ₸ и выше</b>. Без офиса с 9 до 18, без банковских планов и без связей. Рассказываю, как сам пришёл к этому после 10 лет в банке.</p>
+      <h1>Почему я и другие ипотечные брокеры зарабатывают <em>до 5 млн ₸</em> в&nbsp;месяц без опыта</h1>
+      <p class="dek">Новички выходят на <b>500 000+ ₸</b>, опытные брокеры на <b style="white-space:nowrap">3–4 млн ₸ и выше</b>.</p>
+      <p class="dek">Без офиса с 9 до 18, без банковских планов и без связей. Рассказываю, как сам пришёл к этому после 10 лет в банке.</p>
       <div class="byline">
         <div><b>10 лет</b>в банке, до начальника отдела</div>
         <div><b>3 года</b>работаю брокером</div>
-        <div><b>1 нед.</b>на первые 500 000 ₸</div>
+        <div><b>1 нед.</b>на первые 500&nbsp;000&nbsp;₸</div>
       </div>
       <a class="readon" href="#prolog">Читать историю <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="cover-photo" style="margin-inline:0">
-      <img src="img/portrait.webp" alt="Автор курса, ипотечный брокер" width="2000" height="1131" fetchpriority="high">
-      <figcaption class="cap"><b>Автор курса.</b> 10 лет в банке, 3 года ипотечным брокером.</figcaption>
+      <img src="img/timur-cover.webp" alt="Тимур, автор курса, ипотечный брокер" width="720" height="594" fetchpriority="high">
+      <figcaption class="cap"><b>Тимур, автор курса.</b> 10 лет в банке, 3 года ипотечным брокером.</figcaption>
     </figure>
   </div>
 </header>
@@ -380,7 +390,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
         <div class="n">2</div>
         <div>
           <h3>Почему «до 5 млн ₸»?</h3>
-          <p>Потому что в Казахстане <strong>квартира нужна почти каждому</strong>, и большинство покупает её в ипотеку. Таких людей десятки тысяч.</p>
+          <p>Потому что в Казахстане <strong>квартира нужна почти каждому</strong>, и большинство покупает её в ипотеку. Таких людей сотни тысяч.</p>
           <p>Но одобрение не равно «подал заявку в приложении». У каждого банка и программы свои требования и лазейки, и люди годами получают отказы. <mark>Тому, кто помогает получить ключи от квартиры, платят, и платят с благодарностью.</mark></p>
         </div>
       </div>
@@ -400,7 +410,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <p>Я проработал в банке <strong>10 лет</strong>. Начинал товарным кредитным менеджером, дошёл до <strong>начальника отдела кредитования</strong>. Каждый год одно и то же: планы, которые постоянно повышают, бесконечные отчёты, новые продукты, которые нужно «пихать» каждому клиенту.</p>
 
       <figure class="fig bleed">
-        <img src="img/bank.webp" alt="Автор за рабочим столом в отделении банка, уставший" width="2000" height="1131" loading="lazy">
+        <img class="r43" src="img/bank-desk.webp" alt="Счётчик купюр на рабочем столе в банке" width="1080" height="810" loading="lazy">
         <figcaption class="cap"><span class="tag bad">Было</span>10 лет в банке</figcaption>
       </figure>
 
@@ -437,8 +447,8 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <div class="ba-row" role="row"><div class="lbl">Что делаю</div><div class="b" role="cell">Продаю продукты по плану</div><div class="a" role="cell">Помогаю людям получить квартиру</div></div>
     </div>
     <figure class="fig bleed">
-      <img src="img/cafe.webp" alt="Автор работает из кафе в Алматы, говорит по телефону" width="2000" height="1131" loading="lazy">
-      <figcaption class="cap"><span class="tag good">Стало</span>Рабочий день в Алматы</figcaption>
+      <img class="r45" src="img/timur-sea.webp" alt="Тимур на фоне моря" width="1200" height="1500" loading="lazy">
+      <figcaption class="cap"><span class="tag good">Стало</span>Сам решаю, когда работать и когда отдыхать</figcaption>
     </figure>
   </div>
 </section>
@@ -495,8 +505,8 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <div class="sp"><span class="label">Смысл</span><h3>Люди плачут от счастья у тебя в офисе</h3><p>Человек годами не может получить одобрение, а потом подписывает договор на свою квартиру. Такой благодарности в банке я не видел ни разу.</p></div>
     </div>
     <figure class="fig bleed">
-      <img src="img/clients.webp" alt="Автор объясняет условия ипотеки молодой паре" width="2000" height="1131" loading="lazy">
-      <figcaption class="cap">Консультация молодой семьи</figcaption>
+      <img class="r45" src="img/client-deal.webp" alt="Тимур пожимает руку клиенту" width="1080" height="1350" loading="lazy">
+      <figcaption class="cap">С клиентом у офиса</figcaption>
     </figure>
   </div>
 </section>
@@ -509,6 +519,10 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <h2>Брокер не просто «водит в банк». Вот реальная работа</h2>
       <p class="lead">Шесть шагов от первого звонка до ключей. Каждый из них разбираем на курсе.</p>
     </div>
+    <figure class="fig bleed">
+      <img class="r45" src="img/office.webp" alt="Тимур консультирует клиентку в офисе" width="720" height="900" loading="lazy">
+      <figcaption class="cap">Консультация в офисе</figcaption>
+    </figure>
     <ol class="steps">
       <li><div><b>Знакомство и анализ</b><span>Доход, кредитная история, нагрузка, цель клиента.</span></div></li>
       <li><div><b>Подбор программы и банка</b><span>Где у этого человека реальные шансы на одобрение.</span></div></li>
@@ -528,7 +542,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <h2>Клиенты у меня не закончились. Их больше, чем я могу оформить.</h2>
     </div>
     <div class="body">
-      <p>Я упёрся в потолок: физически не успеваю помочь всем, а таких людей по Казахстану десятки тысяч. Зато я могу научить тех, кто хочет помогать людям, не зависеть от офиса и планов и достойно на этом зарабатывать.</p>
+      <p>Я упёрся в потолок: физически не успеваю помочь всем, а таких людей по Казахстану сотни тысяч. Зато я могу научить тех, кто хочет помогать людям, не зависеть от офиса и планов и достойно на этом зарабатывать.</p>
       <p><strong>Не обязательно 10 лет сидеть в банке, как я.</strong> За 3 года я встречал брокеров, которые пришли из самых разных профессий:</p>
       <div class="from"><span>Продавцы с рынка</span><span>Бухгалтеры</span><span>Риэлторы</span><span>Банковские сотрудники</span><span>Предприниматели</span></div>
     </div>
@@ -540,7 +554,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
   <div class="col">
     <div class="label">Часть вторая</div>
     <h2>Курс</h2>
-    <p>Для кого он, что внутри и ответы на сомнения</p>
+    <p>Для кого он, что внутри, сколько стоит и ответы на сомнения</p>
   </div>
 </div>
 
@@ -571,7 +585,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
         <div class="aud-h"><i>03</i><h3>Хотите сменить профессию</h3></div>
         <div class="aud-b">
           <div class="now"><span class="t">Сейчас</span><p>Работа не приносит ни денег, ни удовольствия. Ищете дело, где доход зависит от вас. Опыта в финансах нет.</p></div>
-          <div class="after"><span class="t">После курса</span><p>Осваиваете профессию с нуля по пошаговой схеме и ведёте первых клиентов с поддержкой наставника.</p></div>
+          <div class="after"><span class="t">После курса</span><p>Осваиваете основы простым языком и понимаете, как начать работу с первым клиентом. Если нужна помощь рядом, есть тарифы с поддержкой.</p></div>
         </div>
       </article>
       <article class="aud">
@@ -597,27 +611,62 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
     <div class="chap-head">
       <div class="label">Программа</div>
       <h2>10 лет в банке и 3 года практики в одном курсе</h2>
-      <p class="lead">Никаких общих слов, как у многих коучей. Только разбор реальных ситуаций и то, что я делаю каждый день.</p>
+      <p class="lead">Практический курс от поиска первого клиента до расчёта с продавцом. В каждом коротком видеоуроке я разбираю одну рабочую задачу и показываю, что делать на этом этапе сделки.</p>
     </div>
     <figure class="fig bleed">
-      <img src="img/training.webp" alt="Автор ведёт занятие для группы учеников" width="2000" height="1131" loading="lazy">
-      <figcaption class="cap">Разбор кейсов с группой</figcaption>
+      <img class="r169" src="img/lesson.webp" alt="Кадр из видеоурока: как устроена работа ипотечного брокера" width="1400" height="788" loading="lazy">
+      <figcaption class="cap">Кадр из первого урока</figcaption>
     </figure>
-    <ol class="modules">
-      <li><div><b>Как устроена профессия</b><span>Польза для клиента, стоимость услуг, как оформить себя легально.</span></div></li>
-      <li><div><b>Ипотечные программы и банки РК</b><span>Требования и где больше шансов на одобрение.</span></div></li>
-      <li><div><b>Как банк принимает решение</b><span>Скоринг, кредитная история, нагрузка глазами бывшего начальника кредитования.</span></div></li>
-      <li><div><b>Сложные клиенты</b><span>Отказы, просрочки, ИП, неофициальный доход.</span></div></li>
-      <li><div><b>Сделка от заявки до ключей</b><span>Документы, сроки, пошаговые чек-листы.</span></div></li>
-      <li><div><b>Где брать клиентов</b><span>Сарафанное радио, риэлторы, застройщики, соцсети.</span></div></li>
-      <li><div><b>Договор и комиссия</b><span>Как говорить о цене и не работать бесплатно.</span></div></li>
-      <li><div><b>Первые сделки с наставником</b><span>Реальные клиенты и обратная связь по каждому шагу.</span></div></li>
-    </ol>
-    <div class="diff">
-      <div><b>Разборы реальных случаев</b><p>Вы видите, как я решаю конкретные ситуации.</p></div>
-      <div><b>Обратная связь весь курс</b><p>Задаёте вопрос по своему клиенту и получаете ответ.</p></div>
-      <div><b>План на завтра</b><p>Понятно, с чего начать сразу после обучения.</p></div>
+    <div class="faq prog">
+      <details open><summary><i>01</i><b>Старт в профессии и первые клиенты</b></summary><div class="ans"><p><strong>Что делает брокер.</strong> Разберётесь, какую услугу вы предлагаете и за какие этапы покупки отвечаете.</p><p><strong>Где искать клиентов.</strong> Узнаете, как получить первые обращения через знакомых, рекомендации и соцсети, где проводить консультации без офиса и когда подключать рекламу.</p></div></details>
+      <details><summary><i>02</i><b>Первый разговор и оценка клиента</b></summary><div class="ans"><p><strong>Звонок и переписка.</strong> Узнаете, что спросить на первом звонке, что написать в WhatsApp и когда переходить к подробной консультации.</p><p><strong>Кредитный отчёт и доход.</strong> Научитесь проверять актуальность отчёта, находить кредиты, микрозаймы и просрочки, оценивать платежи и разбирать доход по пенсионным отчислениям и выпискам.</p></div></details>
+      <details><summary><i>03</i><b>Подбор банка и подача заявок</b></summary><div class="ans"><p><strong>Куда обращаться.</strong> Научитесь сравнивать требования банков с ситуацией клиента, выбирать порядок подачи заявок и уточнять условия у банковских менеджеров.</p><p><strong>Что делать, если денег не хватает.</strong> Разберётесь, что такое добор, как дополнительный кредит влияет на ежемесячные платежи и какие варианты остаются после отказа.</p></div></details>
+      <details><summary><i>04</i><b>Бюджет покупки и расходы</b></summary><div class="ans"><p><strong>Сколько денег понадобится.</strong> Научитесь считать первый взнос, оценку и расходы на оформление, объяснять сумму клиенту и корректировать бюджет покупки.</p></div></details>
+      <details><summary><i>05</i><b>Подбор квартиры</b></summary><div class="ans"><p><strong>От одобрения к поиску.</strong> Поймёте, как определить бюджет поиска с учётом решения банка, собственных денег и расходов на покупку.</p><p><strong>Как сравнивать квартиры.</strong> Узнаете, что учитывать помимо цены в объявлении и как действовать, если выбранная квартира выходит за бюджет.</p></div></details>
+      <details><summary><i>06</i><b>Первичная проверка документов</b></summary><div class="ans"><p><strong>Что запросить у продавца.</strong> Разберётесь, что сверять в документе о праве собственности, форме 2 и техническом паспорте.</p><p><strong>Когда нужны уточнения.</strong> Поймёте, какие вопросы задать, если продавец в браке или среди собственников есть ребёнок, и когда обратиться к нотариусу или в ЦОН.</p></div></details>
+      <details><summary><i>07</i><b>Оценка квартиры и гарантийное письмо</b></summary><div class="ans"><p><strong>Как проходит оценка.</strong> Узнаете, как её организовать, что смотреть в отчёте и как передать его в банк.</p><p><strong>Зачем нужно гарантийное письмо.</strong> Поймёте, как по нему уточнить итоговую сумму финансирования и сколько собственных денег понадобится клиенту.</p></div></details>
+      <details><summary><i>08</i><b>Оформление купли-продажи</b></summary><div class="ans"><p><strong>Подготовка к нотариусу.</strong> Разберётесь, как согласовать дату, проверить документы и выяснить, кто должен быть на сделке.</p><p><strong>Подписание и регистрация.</strong> Узнаете, как проходит оформление договора купли-продажи и какие документы затем передают в банк.</p></div></details>
+      <details><summary><i>09</i><b>Оформление ипотеки и расчёт с продавцом</b></summary><div class="ans"><p><strong>Договор займа и залог.</strong> Поймёте, что покупатель подписывает в банке и как квартира оформляется в залог.</p><p><strong>Перечисление денег.</strong> Узнаете, что проверить перед расчётом и как проконтролировать, что продавец получил деньги.</p></div></details>
     </div>
+    <p class="turn">После курса у вас будет понятный порядок работы с клиентом, от первого разговора и подбора банка до оформления покупки и расчёта с продавцом.</p>
+  </div>
+</section>
+
+<section class="chapter" id="tarify" data-chap="Тарифы">
+  <div class="col">
+    <div class="chap-head">
+      <div class="label">Формат и тарифы</div>
+      <h2>Программа одна, отличается уровень поддержки</h2>
+      <p class="lead">Во всех тарифах есть полная программа в записи, материалы и доступ к ним на 1 год. Материалы обновляем по мере поступления новой информации.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Самостоятельный</h3><div class="sum">350 000 ₸</div>
+        <p>Полная программа в записи, материалы курса и обновления.</p>
+        <p class="fit"><strong>Подойдёт, если вы уже знаете основы</strong> и хотите взять в работу мои личные приёмы. Я показываю, как веду первый разговор, выбираю, с какого банка начать, и на что обращаю внимание в документах перед сделкой.</p>
+        <p class="fit"><strong>Или начинаете с нуля,</strong> хотите освоить азы и готовы дальше самостоятельно применять их на практике.</p>
+      </article>
+      <article class="plan">
+        <h3>С поддержкой</h3><div class="sum">500 000 ₸</div>
+        <ul>
+          <li>Полная программа в записи, материалы и обновления</li>
+          <li><strong>Закрытый чат</strong> с ответами на вопросы по урокам и рабочим ситуациям</li>
+          <li><strong>Живой групповой созвон раз в неделю</strong> на 1–2 часа. Можно задать вопрос и разобрать конкретную ситуацию с Тимуром</li>
+          <li><strong>Архив всех созвонов.</strong> Если пропустили встречу или хотите пересмотреть разбор, запись можно открыть в удобное время</li>
+        </ul>
+      </article>
+      <article class="plan">
+        <h3>Индивидуальный</h3><div class="sum">1 500 000 ₸</div>
+        <ul>
+          <li>Всё из тарифа «С поддержкой»: закрытый чат, еженедельные созвоны и архив записей</li>
+          <li><strong>Личная помощь Тимура в ведении первых клиентов.</strong> Вместе разбираем ситуацию клиента, обсуждаем, какие банки стоит рассмотреть, проверяем, каких документов не хватает, и определяем следующий шаг по заявке или сделке</li>
+        </ul>
+      </article>
+    </div>
+    <figure class="fig bleed">
+      <img class="r43" src="img/signing.webp" alt="Подписание документов по сделке" width="1080" height="810" loading="lazy">
+      <figcaption class="cap">Подписание документов по сделке</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -638,7 +687,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
       <details><summary>«Сейчас всё онлайн, люди оформляются сами»</summary><div class="ans">Подать заявку в приложении может каждый. Получить одобрение может не каждый. <strong>Ко мне приходят как раз те, кому приложение уже отказало.</strong></div></details>
       <details><summary>«Курсы продают, когда в нише уже не заработать»</summary><div class="ans">Я продолжаю работать брокером и сам веду сделки. Курс появился потому, что <strong>клиентов больше, чем я могу обслужить.</strong></div></details>
       <details><summary>«Нужно много лет отработать в банке»</summary><div class="ans">Мои 10 лет в банке уже собраны в этом курсе, проходить их заново не нужно. Среди брокеров есть <strong>бывшие продавцы с рынка и бухгалтеры.</strong></div></details>
-      <details><summary>«Я уже покупал курсы, там одна общая информация»</summary><div class="ans">Здесь разборы конкретных ситуаций, чек-листы и обратная связь по вашим клиентам. <strong>То, что я делаю каждый день, а не теория.</strong></div></details>
+      <details><summary>«Я уже покупал курсы, там одна общая информация»</summary><div class="ans">Здесь в каждом уроке одна рабочая задача и что делать на этом этапе сделки. В тарифах с поддержкой можно разобрать и свою ситуацию. <strong>То, что я делаю каждый день, а не теория.</strong></div></details>
     </div>
   </div>
 </section>
@@ -647,7 +696,7 @@ mark { background: var(--accent-soft); color: var(--ink); padding: 0 3px; }
 <section class="final" id="zapis" data-chap="Запись на курс">
   <div class="wide final-grid">
     <figure class="fig" style="margin-inline:0">
-      <img src="img/phone.webp" alt="Автор работает с телефоном и ноутбуком" width="2000" height="1131" loading="lazy">
+      <img src="img/timur-desk.webp" alt="Тимур за ноутбуком с телефоном в руках" width="1200" height="1500" loading="lazy">
     </figure>
     <div class="inner">
       <div class="label">Эпилог · Запись на курс</div>
